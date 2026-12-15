@@ -42,8 +42,12 @@ def gather_source_node_features(node_features, src):
     import torch.nn.functional as F
     return node_features[src]
 
-# Step 6 - scatter_sum_to_nodes (not yet solved)
-# TODO: implement
+# Step 6 - scatter_sum_to_nodes
+def scatter_sum_to_nodes(edge_features, dst, num_nodes):
+    import torch
+    import torch.nn.functional as F
+    out = edge_features.new_zeros((num_nodes, edge_features.shape[1]))
+    return out.index_add_(0, dst, edge_features)
 
 # Step 7 - scatter_mean_to_nodes (not yet solved)
 # TODO: implement
