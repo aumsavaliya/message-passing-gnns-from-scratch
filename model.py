@@ -27,8 +27,14 @@ def compute_node_degrees(src, dst, num_nodes, edge_weight=None):
     w = torch.ones_like(dst, dtype=torch.float) if edge_weight is None else edge_weight.float()
     return w.new_zeros(num_nodes).index_add_(0, dst, w)
 
-# Step 4 - symmetric_normalize_edge_weights (not yet solved)
-# TODO: implement
+# Step 4 - symmetric_normalize_edge_weights
+def symmetric_normalize_edge_weights(src, dst, num_nodes, edge_weight=None):
+    import torch
+    import torch.nn.functional as F
+    w = torch.ones_like(dst, dtype=torch.float) if edge_weight is None else edge_weight
+    degree = compute_node_degrees(src, dst, num_nodes, w)
+    inv = torch.where(degree > 0, degree.rsqrt(), 0.0)
+    return w * inv[src] * inv[dst]
 
 # Step 5 - gather_source_node_features (not yet solved)
 # TODO: implement
