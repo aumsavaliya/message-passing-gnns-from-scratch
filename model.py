@@ -20,8 +20,12 @@ def add_self_loops(src, dst, num_nodes):
     nodes = torch.arange(num_nodes, dtype=src.dtype, device=src.device)
     return torch.cat((src, nodes)), torch.cat((dst, nodes.to(dst)))
 
-# Step 3 - compute_node_degrees (not yet solved)
-# TODO: implement
+# Step 3 - compute_node_degrees
+def compute_node_degrees(src, dst, num_nodes, edge_weight=None):
+    import torch
+    import torch.nn.functional as F
+    w = torch.ones_like(dst, dtype=torch.float) if edge_weight is None else edge_weight.float()
+    return w.new_zeros(num_nodes).index_add_(0, dst, w)
 
 # Step 4 - symmetric_normalize_edge_weights (not yet solved)
 # TODO: implement
