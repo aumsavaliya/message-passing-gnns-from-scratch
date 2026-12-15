@@ -14,8 +14,11 @@ def edges_to_coo(edge_list, num_nodes=None):
         num_nodes = int(edges.max()) + 1 if edges.numel() else 0
     return edges[:, 0], edges[:, 1], num_nodes
 
-# Step 2 - add_self_loops (not yet solved)
-# TODO: implement
+# Step 2 - add_self_loops
+def add_self_loops(src, dst, num_nodes):
+    import torch
+    nodes = torch.arange(num_nodes, dtype=src.dtype, device=src.device)
+    return torch.cat((src, nodes)), torch.cat((dst, nodes.to(dst)))
 
 # Step 3 - compute_node_degrees (not yet solved)
 # TODO: implement
