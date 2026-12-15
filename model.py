@@ -36,8 +36,11 @@ def symmetric_normalize_edge_weights(src, dst, num_nodes, edge_weight=None):
     inv = torch.where(degree > 0, degree.rsqrt(), 0.0)
     return w * inv[src] * inv[dst]
 
-# Step 5 - gather_source_node_features (not yet solved)
-# TODO: implement
+# Step 5 - gather_source_node_features
+def gather_source_node_features(node_features, src):
+    import torch
+    import torch.nn.functional as F
+    return node_features[src]
 
 # Step 6 - scatter_sum_to_nodes (not yet solved)
 # TODO: implement
