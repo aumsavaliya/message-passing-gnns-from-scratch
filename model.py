@@ -49,8 +49,13 @@ def scatter_sum_to_nodes(edge_features, dst, num_nodes):
     out = edge_features.new_zeros((num_nodes, edge_features.shape[1]))
     return out.index_add_(0, dst, edge_features)
 
-# Step 7 - scatter_mean_to_nodes (not yet solved)
-# TODO: implement
+# Step 7 - scatter_mean_to_nodes
+def scatter_mean_to_nodes(edge_features, dst, num_nodes):
+    import torch
+    import torch.nn.functional as F
+    total = scatter_sum_to_nodes(edge_features, dst, num_nodes)
+    counts = torch.bincount(dst, minlength=num_nodes).clamp_min(1)
+    return total / counts[:, None]
 
 # Step 8 - scatter_max_to_nodes (not yet solved)
 # TODO: implement
